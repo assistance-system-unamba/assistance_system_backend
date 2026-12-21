@@ -16,6 +16,8 @@ public record PersonResponse(
         String phoneNumber,
         String type,
         String occupation,
+        String email,
+        Boolean state,
         UUID studentId
 ) {
 }

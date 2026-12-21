@@ -1,7 +1,7 @@
 package system.assistance.modules.credential.infrastructure.out.persistence.adapter;
 
 import org.springframework.data.domain.Sort;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 import system.assistance.modules.credential.application.ports.out.RoleRepositoryPort;
 import system.assistance.modules.credential.domain.model.Role;
 import system.assistance.modules.credential.infrastructure.out.persistence.entity.RoleEntity;
@@ -9,8 +9,9 @@ import system.assistance.modules.credential.infrastructure.out.persistence.mappe
 import system.assistance.modules.credential.infrastructure.out.persistence.repository.RoleJpaRepository;
 
 import java.util.List;
+import java.util.UUID;
 
-@Component
+@Repository
 public class RolePersistenceAdapter implements RoleRepositoryPort {
 
     private final RoleJpaRepository roleJpaRepository;
@@ -37,6 +38,16 @@ public class RolePersistenceAdapter implements RoleRepositoryPort {
                 .stream()
                 .map(RolePersistenceMapper::toDomain)
                 .toList();
+    }
+
+    @Override
+    public boolean existsById(UUID roleId) {
+        return roleJpaRepository.existsById(roleId);
+    }
+
+    @Override
+    public boolean isActive(UUID roleId) {
+        return roleJpaRepository.existsByIdAndActiveTrue(roleId);
     }
 }
 

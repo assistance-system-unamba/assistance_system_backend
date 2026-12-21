@@ -16,11 +16,13 @@ public interface PermissionRepositoryPort {
 
     List<Permission> findAll();
 
-    boolean existsByCode(String code);
-
     Set<String> findExistingCodes(Set<String> codes);
 
-    boolean existsByCodeAndIdNot(String code, UUID id);
-
     void delete(Permission permission);
+
+    boolean existsByCode(String code);
+
+    boolean existsByPermissionId(UUID permissionId);
+
+    boolean isActive(UUID id);
 }

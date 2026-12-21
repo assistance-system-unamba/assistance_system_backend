@@ -1,7 +1,9 @@
 package system.assistance.modules.credential.infrastructure.out.persistence.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.UpdateTimestamp;
 import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDateTime;
@@ -30,14 +32,13 @@ public class UserEntity {
     @Column(name = "person_id", length = 36, nullable = false)
     private UUID personId;
 
-    @Column(name = "created_at", insertable = false, updatable = false)
+    @CreationTimestamp
+    @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    @Column(name = "updated_at", insertable = false, updatable = false)
+    @UpdateTimestamp
+    @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
-
-    //@OneToMany(mappedBy = "user")
-    //private Set<UserRoleEntity> roles = new HashSet<>();
 
     public UUID getId() {
         return id;
@@ -94,12 +95,4 @@ public class UserEntity {
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
     }
-
-    /*public Set<UserRoleEntity> getRoles() {
-        return roles;
-    }
-
-    public void setRoles(Set<UserRoleEntity> roles) {
-        this.roles = roles;
-    }*/
 }

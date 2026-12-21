@@ -1,8 +1,7 @@
 package system.assistance.modules.credential.infrastructure.out.persistence.adapter;
 
-import jakarta.persistence.EntityManager;
 import org.springframework.data.domain.Sort;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 import system.assistance.modules.credential.application.ports.out.PermissionRepositoryPort;
 import system.assistance.modules.credential.domain.model.Permission;
 import system.assistance.modules.credential.infrastructure.out.persistence.entity.PermissionEntity;
@@ -14,18 +13,15 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
-@Component
+@Repository
 public class PermissionPersistenceAdapter implements PermissionRepositoryPort {
 
     private final PermissionJpaRepository permissionJpaRepository;
-    private final EntityManager entityManager;
 
     public PermissionPersistenceAdapter(
-            PermissionJpaRepository permissionJpaRepository,
-            EntityManager entityManager
+            PermissionJpaRepository permissionJpaRepository
     ) {
         this.permissionJpaRepository = permissionJpaRepository;
-        this.entityManager = entityManager;
     }
 
     @Override
@@ -61,13 +57,18 @@ public class PermissionPersistenceAdapter implements PermissionRepositoryPort {
     }
 
     @Override
+    public boolean existsByPermissionId(UUID permissionId) {
+        return permissionJpaRepository.existsById(permissionId);
+    }
+
+    @Override
     public Set<String> findExistingCodes(Set<String> codes) {
         return permissionJpaRepository.findExistingCodes(codes);
     }
 
     @Override
-    public boolean existsByCodeAndIdNot(String code, UUID id) {
-        return permissionJpaRepository.existsByCodeAndIdNot(code, id);
+    public boolean isActive(UUID id) {
+        return permissionJpaRepository.existsByIdAndActiveTrue(id);
     }
 
     @Override

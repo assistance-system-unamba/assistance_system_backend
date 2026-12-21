@@ -1,6 +1,7 @@
 package system.assistance.modules.credential.infrastructure.out.persistence.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -29,7 +30,8 @@ public class RefreshTokenEntity {
     @Column(name = "revoked", nullable = false)
     private Boolean revoked;
 
-    @Column( name = "created_at", insertable = false, updatable = false)
+    @CreationTimestamp
+    @Column( name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
     public UUID getId() {

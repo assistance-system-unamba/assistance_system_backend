@@ -21,5 +21,5 @@ public interface PermissionJpaRepository extends JpaRepository<PermissionEntity,
         """)
     Set<String> findExistingCodes(@Param("codes") Set<String> codes);
 
-    boolean existsByCodeAndIdNot(String code, UUID id);
+    boolean existsByIdAndActiveTrue(UUID permissionId);
 }

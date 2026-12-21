@@ -1,8 +1,7 @@
 package system.assistance.modules.attendance.infrastructure.in.web.dto.request.person;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Pattern;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
+import system.assistance.modules.attendance.infrastructure.out.persistence.entity.enums.StudentState;
 
 import java.util.UUID;
 
@@ -40,6 +39,18 @@ public record CreatePersonRequest(
         @Size(max = 60)
         String occupation,
 
-        UUID studentId
+        @NotBlank(message = "EL correo es obligatorio")
+        @Email(message = "El correo electronico no es valido")
+        String email,
+
+        @NotBlank(message = "La contraseña es obligatorio")
+        @Size(min = 8, max = 80)
+        String password,
+
+        String career,
+        String faculty,
+        StudentState state,
+        String code
+
 ) {
 }

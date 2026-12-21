@@ -1,7 +1,9 @@
 package system.assistance.modules.attendance.infrastructure.out.persistence.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.UpdateTimestamp;
 import org.hibernate.type.SqlTypes;
 import system.assistance.modules.attendance.infrastructure.out.persistence.entity.enums.DayName;
 
@@ -34,10 +36,12 @@ public class AttendanceEntity {
     @Column(name = "person_id", length = 36, nullable = false)
     private UUID personId;
 
-    @Column(name = "created_at", insertable = true, updatable = false)
+    @CreationTimestamp
+    @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 
-    @Column(name = "updated_at", insertable = false, updatable = false)
+    @UpdateTimestamp
+    @Column(name = "updated_at", nullable = false, updatable = false)
     private LocalDateTime updatedAt;
 
     public UUID getId() {

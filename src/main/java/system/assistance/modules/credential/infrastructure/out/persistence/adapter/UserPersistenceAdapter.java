@@ -1,6 +1,6 @@
 package system.assistance.modules.credential.infrastructure.out.persistence.adapter;
 
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 import system.assistance.modules.credential.application.dto.result.user.AuthUserResult;
 import system.assistance.modules.credential.application.ports.out.user.UserRepositoryPort;
 import system.assistance.modules.credential.domain.model.User;
@@ -13,18 +13,15 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
-@Component
+@Repository
 public class UserPersistenceAdapter implements UserRepositoryPort {
 
     private final UserJpaRepository userJpaRepository;
-    private final UserPersistenceMapper userPersistenceMapper;
 
     public UserPersistenceAdapter(
-        UserJpaRepository userJpaRepository,
-        UserPersistenceMapper userPersistenceMapper
+        UserJpaRepository userJpaRepository
     ) {
         this.userJpaRepository = userJpaRepository;
-        this.userPersistenceMapper = userPersistenceMapper;
     }
 
 

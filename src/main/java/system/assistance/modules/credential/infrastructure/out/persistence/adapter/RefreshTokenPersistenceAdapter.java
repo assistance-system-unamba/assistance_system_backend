@@ -2,7 +2,7 @@ package system.assistance.modules.credential.infrastructure.out.persistence.adap
 
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.dao.TransientDataAccessException;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 import system.assistance.modules.credential.application.ports.out.user.RefreshTokenRepositoryPort;
 import system.assistance.modules.credential.domain.model.RefreshToken;
 import system.assistance.modules.credential.infrastructure.out.persistence.entity.RefreshTokenEntity;
@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.UUID;
 
-@Component
+@Repository
 public class RefreshTokenPersistenceAdapter implements RefreshTokenRepositoryPort {
 
     private final RefreshTokenJpaRepository refreshTokenJpaRepository;

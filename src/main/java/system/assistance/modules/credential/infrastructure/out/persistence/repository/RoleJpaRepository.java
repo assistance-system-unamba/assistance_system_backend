@@ -9,4 +9,5 @@ import java.util.UUID;
 public interface RoleJpaRepository extends JpaRepository<RoleEntity, UUID> {
 
     boolean existsByName(String name);
+    boolean existsByIdAndActiveTrue(UUID id);
 }
