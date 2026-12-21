@@ -13,7 +13,6 @@ import java.util.UUID;
 @Table(name = "rol")
 public class RoleEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     @JdbcTypeCode(SqlTypes.VARCHAR)
     @Column(name = "rol_id", length = 36, nullable = false)
     private UUID id;
@@ -33,11 +32,11 @@ public class RoleEntity {
     @Column(name = "updated_at", insertable = false, updatable = false)
     private LocalDateTime updatedAt;
 
-    @OneToMany(mappedBy = "role")
+    /*@OneToMany(mappedBy = "role")
     private Set<UserRoleEntity> users = new HashSet<>();
 
     @OneToMany(mappedBy = "role")
-    private Set<RolePermissionEntity> permissions = new HashSet<>();
+    private Set<RolePermissionEntity> permissions = new HashSet<>();*/
 
     public UUID getId() {
         return id;
@@ -87,7 +86,7 @@ public class RoleEntity {
         this.updatedAt = updatedAt;
     }
 
-    public Set<UserRoleEntity> getUsers() {
+    /*public Set<UserRoleEntity> getUsers() {
         return users;
     }
 
@@ -101,5 +100,5 @@ public class RoleEntity {
 
     public void setPermissions(Set<RolePermissionEntity> permissions) {
         this.permissions = permissions;
-    }
+    }*/
 }

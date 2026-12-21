@@ -34,7 +34,7 @@ public class AttendanceEntity {
     @Column(name = "person_id", length = 36, nullable = false)
     private UUID personId;
 
-    @Column(name = "created_at", insertable = false, updatable = false)
+    @Column(name = "created_at", insertable = true, updatable = false)
     private LocalDateTime createdAt;
 
     @Column(name = "updated_at", insertable = false, updatable = false)

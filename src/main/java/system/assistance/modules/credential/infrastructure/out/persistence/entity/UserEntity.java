@@ -13,7 +13,6 @@ import java.util.UUID;
 @Table(name = "user")
 public class UserEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     @JdbcTypeCode(SqlTypes.VARCHAR)
     @Column(name = "user_id", length = 36, nullable = false)
     private UUID id;
@@ -37,8 +36,8 @@ public class UserEntity {
     @Column(name = "updated_at", insertable = false, updatable = false)
     private LocalDateTime updatedAt;
 
-    @OneToMany(mappedBy = "user")
-    private Set<UserRoleEntity> roles = new HashSet<>();
+    //@OneToMany(mappedBy = "user")
+    //private Set<UserRoleEntity> roles = new HashSet<>();
 
     public UUID getId() {
         return id;
@@ -96,11 +95,11 @@ public class UserEntity {
         this.updatedAt = updatedAt;
     }
 
-    public Set<UserRoleEntity> getRoles() {
+    /*public Set<UserRoleEntity> getRoles() {
         return roles;
     }
 
     public void setRoles(Set<UserRoleEntity> roles) {
         this.roles = roles;
-    }
+    }*/
 }

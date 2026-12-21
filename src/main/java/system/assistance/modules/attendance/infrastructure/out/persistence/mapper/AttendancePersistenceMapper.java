@@ -38,6 +38,7 @@ public class AttendancePersistenceMapper {
         entity.setDay(domain.getDay());
         entity.setReaderId(domain.getReaderId());
         entity.setPersonId(domain.getPersonId());
+        entity.setCreatedAt(domain.getCreatedAt());
 
         return entity;
     }

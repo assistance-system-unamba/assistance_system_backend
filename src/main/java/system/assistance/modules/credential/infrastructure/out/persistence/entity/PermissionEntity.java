@@ -1,7 +1,11 @@
 package system.assistance.modules.credential.infrastructure.out.persistence.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.Generated;
 import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.UpdateTimestamp;
+import org.hibernate.generator.EventType;
 import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDateTime;
@@ -13,8 +17,8 @@ import java.util.UUID;
 @Table(name = "permission")
 public class PermissionEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     @JdbcTypeCode(SqlTypes.VARCHAR)
+    @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "permission_id", length = 36, nullable = false)
     private UUID id;
 
@@ -36,14 +40,13 @@ public class PermissionEntity {
     @Column(name = "is_active", nullable = false)
     private Boolean active;
 
-    @Column(name = "created_at", insertable = false, updatable = false)
+    @CreationTimestamp
+    @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    @Column(name = "updated_at", insertable = false, updatable = false)
+    @UpdateTimestamp
+    @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
-
-    @OneToMany(mappedBy = "permission")
-    private Set<RolePermissionEntity> rolePermissions = new HashSet<>();
 
     public UUID getId() {
         return id;
@@ -115,13 +118,5 @@ public class PermissionEntity {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
-    }
-
-    public Set<RolePermissionEntity> getRoles() {
-        return rolePermissions;
-    }
-
-    public void setRoles(Set<RolePermissionEntity> rolePermissions) {
-        this.rolePermissions = rolePermissions;
     }
 }

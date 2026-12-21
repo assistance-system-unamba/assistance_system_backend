@@ -13,8 +13,8 @@ import java.util.UUID;
 )
 public class RolePermissionEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     @JdbcTypeCode(SqlTypes.VARCHAR)
+    @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "rol_permission_id", length = 36, nullable = false)
     private UUID id;
 

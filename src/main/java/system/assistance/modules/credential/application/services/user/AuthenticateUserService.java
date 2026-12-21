@@ -8,11 +8,9 @@ import system.assistance.modules.credential.application.dto.result.user.LoginRes
 import system.assistance.modules.credential.application.ports.in.user.LoginUseCase;
 import system.assistance.modules.credential.application.ports.out.user.*;
 import system.assistance.modules.credential.domain.exceptions.InvalidCredentialsException;
-import system.assistance.modules.credential.domain.exceptions.ResourceNotFoundException;
 import system.assistance.modules.credential.domain.exceptions.UserDisabledException;
 import system.assistance.modules.credential.domain.model.RefreshToken;
 import system.assistance.modules.credential.domain.model.User;
-import system.assistance.modules.credential.infrastructure.out.security.JwtProperties;
 
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;

@@ -24,12 +24,17 @@ public interface UserJpaRepository extends JpaRepository<UserEntity, UUID> {
     boolean existsByPersonId(UUID personId);
 
     @Query("""
-        SELECT DISTINCT r.name AS roleName, p.code AS permissionCode, p.active AS permissionActive 
-        FROM UserRoleEntity ur
-        JOIN ur.role r
-        LEFT JOIN r.permissions rp
-        LEFT JOIN rp.permission p
-        WHERE ur.user.id = :userId AND r.active = true
+    SELECT DISTINCT
+        r.name AS roleName,
+        p.code AS permissionCode,
+        p.active AS permissionActive
+    FROM UserRoleEntity ur
+    JOIN ur.role r
+    LEFT JOIN RolePermissionEntity rp ON rp.role = r
+    LEFT JOIN rp.permission p
+    WHERE ur.user.id = :userId
+        AND ur.user.state = true
+        AND r.active = true
     """)
     List<AuthorizationProjection> findAuthorizationByUserId(@Param("userId") UUID userId);
 

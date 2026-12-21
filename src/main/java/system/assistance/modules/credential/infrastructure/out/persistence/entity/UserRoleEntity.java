@@ -12,8 +12,8 @@ import java.util.UUID;
 )
 public class UserRoleEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     @JdbcTypeCode(SqlTypes.VARCHAR)
+    @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "user_rol_id", length = 36, nullable = false)
     private UUID id;
 
