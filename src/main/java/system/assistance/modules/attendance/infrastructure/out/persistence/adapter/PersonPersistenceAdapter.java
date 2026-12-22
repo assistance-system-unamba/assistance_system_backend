@@ -1,5 +1,6 @@
 package system.assistance.modules.attendance.infrastructure.out.persistence.adapter;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 import system.assistance.modules.attendance.application.ports.out.PersonRepositoryPort;
 import system.assistance.modules.attendance.domain.model.Person;
@@ -30,7 +31,7 @@ public class PersonPersistenceAdapter implements PersonRepositoryPort {
 
     @Override
     public List<Person> findAll() {
-        return personJpaRepository.findAll().stream().map(PersonPersistenceMapper::toDomain).toList();
+        return personJpaRepository.findAll(Sort.by("lastName", "name")).stream().map(PersonPersistenceMapper::toDomain).toList();
     }
 
     @Override

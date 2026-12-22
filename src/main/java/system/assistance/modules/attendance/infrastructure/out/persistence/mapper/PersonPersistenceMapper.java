@@ -48,6 +48,8 @@ public class PersonPersistenceMapper {
         entity.setType(domain.getType());
         entity.setOccupation(domain.getOccupation());
         entity.setStudentId(domain.getStudentId());
+        entity.setCreatedAt(domain.getCreatedAt());
+        entity.setUpdatedAt(domain.getUpdatedAt());
 
         return entity;
     }

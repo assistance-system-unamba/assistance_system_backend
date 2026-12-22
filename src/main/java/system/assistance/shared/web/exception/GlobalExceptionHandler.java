@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -11,8 +12,11 @@ import system.assistance.shared.exception.*;
 import system.assistance.shared.web.error.ApiError;
 import system.assistance.shared.web.error.ApiFieldError;
 import system.assistance.shared.web.response.ApiResponse;
+import tools.jackson.databind.exc.InvalidFormatException;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -140,6 +144,49 @@ public class GlobalExceptionHandler {
                 "VALIDATION_ERROR",
                 "Los datos enviados no son válidos",
                 fields
+        );
+    }
+
+    /**
+     * Maneja errores de deserialización del cuerpo de la solicitud.
+     */
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ApiResponse<Void>> handleNotReadable(
+            HttpMessageNotReadableException ex
+    ) {
+
+        if (ex.getCause() instanceof InvalidFormatException cause) {
+
+            String field = cause.getPath().stream()
+                    .map(reference -> reference.getPropertyName())
+                    .filter(name -> name != null)
+                    .reduce((parent, child) -> parent + "." + child)
+                    .orElse("body");
+
+            Class<?> targetType = cause.getTargetType();
+
+            String message = "El valor proporcionado no es válido";
+
+            if (UUID.class.equals(targetType)) {
+                message = "Debe proporcionar un UUID válido";
+            } else if (targetType != null && targetType.isEnum()) {
+                message = "Los valores permitidos son: "
+                        + Arrays.toString(targetType.getEnumConstants());
+            }
+
+            return buildResponse(
+                    HttpStatus.BAD_REQUEST,
+                    "VALIDATION_ERROR",
+                    "Los datos enviados no son válidos",
+                    List.of(new ApiFieldError(field, message))
+            );
+        }
+
+        return buildResponse(
+                HttpStatus.BAD_REQUEST,
+                "INVALID_REQUEST_BODY",
+                "El cuerpo de la solicitud no es válido",
+                null
         );
     }
 
