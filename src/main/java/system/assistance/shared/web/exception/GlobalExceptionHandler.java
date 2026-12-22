@@ -8,6 +8,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import system.assistance.shared.exception.*;
 import system.assistance.shared.web.error.ApiError;
 import system.assistance.shared.web.error.ApiFieldError;
@@ -187,6 +188,37 @@ public class GlobalExceptionHandler {
                 "INVALID_REQUEST_BODY",
                 "El cuerpo de la solicitud no es válido",
                 null
+        );
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ApiResponse<Void>> handleTypeMismatch(
+            MethodArgumentTypeMismatchException ex
+    ) {
+        Class<?> type = ex.getRequiredType();
+        String parameter = "El parámetro '" + ex.getName() + "'";
+        String message;
+
+        if (Boolean.class.equals(type) || boolean.class.equals(type)) {
+            message = parameter + " debe ser true o false";
+        } else if (UUID.class.equals(type)) {
+            message = parameter + " debe ser un UUID válido";
+        } else if (Integer.class.equals(type) || int.class.equals(type)
+                || Long.class.equals(type) || long.class.equals(type)) {
+            message = parameter + " debe ser un número entero";
+        } else if (Double.class.equals(type) || double.class.equals(type)
+                || Float.class.equals(type) || float.class.equals(type)) {
+            message = parameter + " debe ser un número válido";
+        } else {
+            message = parameter + " tiene un valor inválido";
+        }
+
+        return ResponseEntity.badRequest().body(
+                ApiResponse.fail(
+                        HttpStatus.BAD_REQUEST.value(),
+                        message,
+                        new ApiError("INVALID_PARAMETER", message, null)
+                )
         );
     }
 

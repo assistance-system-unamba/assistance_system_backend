@@ -18,5 +18,7 @@ public interface NotificationJpaRepository extends JpaRepository<NotificationEnt
 
     List<NotificationEntity> findByAttendanceIdAndReadFalse(UUID attendanceId);
 
-    long countByReadFalse();
+    List<NotificationEntity> findAllByOrderByCreatedAtDesc();
+
+    List<NotificationEntity> findAllByReadOrderByCreatedAtDesc(boolean read);
 }

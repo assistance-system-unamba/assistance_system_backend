@@ -16,4 +16,6 @@ public interface AttendanceRepositoryPort {
     Optional<Attendance> findLatestByPersonId(UUID personId);
 
     Optional<Attendance> findLatestByReaderId(UUID readerId);
+
+    boolean existByNotificationId(UUID notificationId);
 }

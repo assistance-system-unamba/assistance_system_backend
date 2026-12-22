@@ -14,6 +14,8 @@ public class Notification {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
+    public Notification(){}
+
     public Notification(
         UUID id,
         String title,

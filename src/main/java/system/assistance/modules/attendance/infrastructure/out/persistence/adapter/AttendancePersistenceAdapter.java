@@ -59,4 +59,9 @@ public class AttendancePersistenceAdapter implements AttendanceRepositoryPort {
                 .findFirstByReaderIdOrderByDateAttendanceDesc(readerId)
                 .map(AttendancePersistenceMapper::toDomain);
     }
+
+    @Override
+    public boolean existByNotificationId(UUID notificationId) {
+        return attendanceJpaRepository.existsById(notificationId);
+    }
 }

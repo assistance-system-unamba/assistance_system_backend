@@ -1,12 +1,17 @@
 package system.assistance.modules.attendance.application.ports.out;
 
-import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
-import system.assistance.modules.attendance.domain.model.Attendance;
+import system.assistance.modules.attendance.domain.model.Notification;
 
+import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public interface NotificationRepositoryPort {
-    SseEmitter subscribe(UUID userId);
-    void send(UUID userId, String eventName, Attendance attendance);
-    void sendToAll(String eventName, Attendance attendance);
+    Notification save(Notification notification);
+
+    Optional<Notification> findById(UUID notificationId);
+
+    List<Notification> findAll();
+
+    List<Notification> findAllByRead(boolean read);
 }

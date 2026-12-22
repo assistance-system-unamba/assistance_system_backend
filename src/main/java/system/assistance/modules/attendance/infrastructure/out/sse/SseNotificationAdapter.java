@@ -5,7 +5,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
-import system.assistance.modules.attendance.application.ports.out.NotificationRepositoryPort;
+import system.assistance.modules.attendance.application.ports.out.SseNotificationPort;
 import system.assistance.modules.attendance.domain.model.Attendance;
 
 import java.io.IOException;
@@ -15,9 +15,9 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Component
-public class SseNotificationRepositoryAdapter implements NotificationRepositoryPort {
+public class SseNotificationAdapter implements SseNotificationPort {
 
-    private final Logger log = LoggerFactory.getLogger(SseNotificationRepositoryAdapter.class);
+    private final Logger log = LoggerFactory.getLogger(SseNotificationAdapter.class);
     private final Map<UUID, Set<SseEmitter>> emitters = new ConcurrentHashMap<>();
 
     @Override
