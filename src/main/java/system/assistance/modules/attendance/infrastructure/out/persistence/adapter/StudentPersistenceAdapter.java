@@ -7,6 +7,7 @@ import system.assistance.modules.attendance.infrastructure.out.persistence.entit
 import system.assistance.modules.attendance.infrastructure.out.persistence.mapper.StudentPersistenceMapper;
 import system.assistance.modules.attendance.infrastructure.out.persistence.repository.StudentJpaRepository;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -61,5 +62,10 @@ public class StudentPersistenceAdapter implements StudentRepositoryPort {
     @Override
     public boolean existsByStudentId(UUID studentId) {
         return studentJpaRepository.existsById(studentId);
+    }
+
+    @Override
+    public List<Student> findAll() {
+        return studentJpaRepository.findAll().stream().map(StudentPersistenceMapper::toDomain).toList();
     }
 }

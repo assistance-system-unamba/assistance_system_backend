@@ -3,7 +3,7 @@ package system.assistance.modules.credential.infrastructure.in.web.dto.request.u
 import jakarta.validation.constraints.*;
 import system.assistance.modules.attendance.infrastructure.out.persistence.entity.enums.StudentState;
 
-public record CreateUserRequest(
+public record CreateCredentialRequest(
 
         @NotBlank(message = "El nombre es obligatorio")
         @Size(min=2, max=60, message = "Escribe un nombre valido")

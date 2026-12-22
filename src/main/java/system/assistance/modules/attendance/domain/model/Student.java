@@ -17,6 +17,7 @@ public class Student {
     private LocalDateTime updatedAt;
 
     public Student(){}
+
     public Student(
         UUID id,
         String career,

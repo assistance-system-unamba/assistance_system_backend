@@ -16,7 +16,9 @@ public class PersonApplicationMapper {
                 person.getPhoneNumber(),
                 person.getType(),
                 person.getOccupation(),
-                person.getStudentId()
+                person.getStudentId(),
+                person.getCreatedAt(),
+                person.getUpdatedAt()
         );
     }
 }

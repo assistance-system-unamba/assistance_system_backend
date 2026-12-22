@@ -2,6 +2,7 @@ package system.assistance.modules.attendance.application.ports.out;
 
 import system.assistance.modules.attendance.domain.model.Student;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -20,4 +21,6 @@ public interface StudentRepositoryPort {
     boolean existsByCode(String code);
 
     boolean existsByStudentId(UUID studentId);
+
+    List<Student> findAll();
 }

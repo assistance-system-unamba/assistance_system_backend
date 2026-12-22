@@ -36,7 +36,7 @@ public class CreatePersonService implements CreatePersonUseCase {
         person.setLastName(request.lastName());
         person.setDni(request.dni());
         person.setCardCode(request.cardCode());
-        person.setImageUrl(request.imageUrl());
+        person.setImageUrl(null);
         person.setGender(request.gender());
         person.setPhoneNumber(request.phoneNumber());
         person.setType(request.type());
