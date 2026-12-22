@@ -21,5 +21,7 @@ public interface PersonRepositoryPort {
 
     boolean existsByCardCode(String cardCode);
 
+    boolean existsById(UUID personId);
+
     List<Person> findAll();
 }

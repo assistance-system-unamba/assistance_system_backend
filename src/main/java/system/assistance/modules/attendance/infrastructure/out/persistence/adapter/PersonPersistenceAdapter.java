@@ -69,4 +69,9 @@ public class PersonPersistenceAdapter implements PersonRepositoryPort {
     public boolean existsByCardCode(String cardCode) {
         return personJpaRepository.existsByCardCode(cardCode);
     }
+
+    @Override
+    public boolean existsById(UUID personId) {
+        return personJpaRepository.existsById(personId);
+    }
 }

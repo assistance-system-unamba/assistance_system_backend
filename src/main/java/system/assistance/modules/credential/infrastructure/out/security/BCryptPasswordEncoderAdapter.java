@@ -3,7 +3,7 @@ package system.assistance.modules.credential.infrastructure.out.security;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
-import system.assistance.modules.credential.application.ports.out.user.PasswordHasherPort;
+import system.assistance.modules.credential.application.ports.out.auth.PasswordHasherPort;
 
 @Component
 public class BCryptPasswordEncoderAdapter implements PasswordHasherPort {
@@ -22,7 +22,7 @@ public class BCryptPasswordEncoderAdapter implements PasswordHasherPort {
 
     /* genera el hash de una contraseña, que utilizaremos en el registro y también en tu implementación actual de refresh token.*/
     @Override
-    public String hash(String raw) {
-        return passwordEncoder.encode(raw);
+    public String hash(String rawPassword) {
+        return passwordEncoder.encode(rawPassword);
     }
 }

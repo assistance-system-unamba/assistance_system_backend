@@ -1,7 +1,7 @@
 package system.assistance.modules.credential.infrastructure.out.security;
 
 import org.springframework.stereotype.Component;
-import system.assistance.modules.credential.application.ports.out.user.RefreshTokenHasherPort;
+import system.assistance.modules.credential.application.ports.out.auth.RefreshTokenHasherPort;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;

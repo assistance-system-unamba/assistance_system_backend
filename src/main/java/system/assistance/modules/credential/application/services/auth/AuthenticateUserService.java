@@ -1,12 +1,16 @@
-package system.assistance.modules.credential.application.services.user;
+package system.assistance.modules.credential.application.services.auth;
 
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import system.assistance.modules.credential.application.dto.comand.user.LoginCommand;
 import system.assistance.modules.credential.application.dto.result.user.AuthUserResult;
 import system.assistance.modules.credential.application.dto.result.user.LoginResult;
-import system.assistance.modules.credential.application.ports.in.user.LoginUseCase;
-import system.assistance.modules.credential.application.ports.out.user.*;
+import system.assistance.modules.credential.application.ports.in.auth.LoginUseCase;
+import system.assistance.modules.credential.application.ports.out.UserRepositoryPort;
+import system.assistance.modules.credential.application.ports.out.auth.JwtPort;
+import system.assistance.modules.credential.application.ports.out.auth.PasswordHasherPort;
+import system.assistance.modules.credential.application.ports.out.auth.RefreshTokenHasherPort;
+import system.assistance.modules.credential.application.ports.out.auth.RefreshTokenRepositoryPort;
 import system.assistance.modules.credential.domain.exceptions.InvalidCredentialsException;
 import system.assistance.modules.credential.domain.exceptions.UserDisabledException;
 import system.assistance.modules.credential.domain.model.RefreshToken;

@@ -1,10 +1,10 @@
-package system.assistance.modules.credential.application.services.user;
+package system.assistance.modules.credential.application.services.auth;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import system.assistance.modules.credential.application.ports.in.user.LogoutUseCase;
-import system.assistance.modules.credential.application.ports.out.user.RefreshTokenHasherPort;
-import system.assistance.modules.credential.application.ports.out.user.RefreshTokenRepositoryPort;
+import system.assistance.modules.credential.application.ports.in.auth.LogoutUseCase;
+import system.assistance.modules.credential.application.ports.out.auth.RefreshTokenHasherPort;
+import system.assistance.modules.credential.application.ports.out.auth.RefreshTokenRepositoryPort;
 
 @Service
 public class LogoutService implements LogoutUseCase{

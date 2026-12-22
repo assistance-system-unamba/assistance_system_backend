@@ -1,4 +1,4 @@
-package system.assistance.modules.credential.application.ports.out.user;
+package system.assistance.modules.credential.application.ports.out.auth;
 
 import system.assistance.modules.credential.domain.model.RefreshToken;
 

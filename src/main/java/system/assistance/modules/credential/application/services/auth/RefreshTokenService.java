@@ -1,14 +1,14 @@
-package system.assistance.modules.credential.application.services.user;
+package system.assistance.modules.credential.application.services.auth;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import system.assistance.modules.credential.application.dto.result.user.AuthUserResult;
 import system.assistance.modules.credential.application.dto.result.user.LoginResult;
-import system.assistance.modules.credential.application.ports.in.user.RefreshTokenUseCase;
-import system.assistance.modules.credential.application.ports.out.user.JwtPort;
-import system.assistance.modules.credential.application.ports.out.user.RefreshTokenHasherPort;
-import system.assistance.modules.credential.application.ports.out.user.RefreshTokenRepositoryPort;
-import system.assistance.modules.credential.application.ports.out.user.UserRepositoryPort;
+import system.assistance.modules.credential.application.ports.in.auth.RefreshTokenUseCase;
+import system.assistance.modules.credential.application.ports.out.auth.JwtPort;
+import system.assistance.modules.credential.application.ports.out.auth.RefreshTokenHasherPort;
+import system.assistance.modules.credential.application.ports.out.auth.RefreshTokenRepositoryPort;
+import system.assistance.modules.credential.application.ports.out.UserRepositoryPort;
 import system.assistance.modules.credential.domain.exceptions.InvalidRefreshTokenException;
 import system.assistance.modules.credential.domain.model.RefreshToken;
 import system.assistance.modules.credential.domain.model.User;

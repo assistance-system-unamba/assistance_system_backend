@@ -5,7 +5,7 @@ import org.springframework.security.oauth2.core.OAuth2TokenValidator;
 import org.springframework.security.oauth2.core.OAuth2TokenValidatorResult;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Component;
-import system.assistance.modules.credential.application.ports.out.user.RefreshTokenRepositoryPort;
+import system.assistance.modules.credential.application.ports.out.auth.RefreshTokenRepositoryPort;
 
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;

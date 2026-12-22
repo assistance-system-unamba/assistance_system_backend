@@ -3,7 +3,7 @@ package system.assistance.modules.credential.infrastructure.out.persistence.adap
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.dao.TransientDataAccessException;
 import org.springframework.stereotype.Repository;
-import system.assistance.modules.credential.application.ports.out.user.RefreshTokenRepositoryPort;
+import system.assistance.modules.credential.application.ports.out.auth.RefreshTokenRepositoryPort;
 import system.assistance.modules.credential.domain.model.RefreshToken;
 import system.assistance.modules.credential.infrastructure.out.persistence.entity.RefreshTokenEntity;
 import system.assistance.modules.credential.infrastructure.out.persistence.exceptions.DataPersistenceException;

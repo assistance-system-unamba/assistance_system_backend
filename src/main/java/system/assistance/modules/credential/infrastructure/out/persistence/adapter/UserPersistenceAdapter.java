@@ -1,17 +1,15 @@
 package system.assistance.modules.credential.infrastructure.out.persistence.adapter;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 import system.assistance.modules.credential.application.dto.result.user.AuthUserResult;
-import system.assistance.modules.credential.application.ports.out.user.UserRepositoryPort;
+import system.assistance.modules.credential.application.ports.out.UserRepositoryPort;
 import system.assistance.modules.credential.domain.model.User;
 import system.assistance.modules.credential.infrastructure.out.persistence.mapper.UserPersistenceMapper;
 import system.assistance.modules.credential.infrastructure.out.persistence.projection.AuthorizationProjection;
 import system.assistance.modules.credential.infrastructure.out.persistence.repository.UserJpaRepository;
 
-import java.util.HashSet;
-import java.util.Optional;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 
 @Repository
 public class UserPersistenceAdapter implements UserRepositoryPort {
@@ -63,4 +61,23 @@ public class UserPersistenceAdapter implements UserRepositoryPort {
         );
     }
 
+    @Override
+    public boolean existsByEmail(String email) {
+        return userJpaRepository.existsByEmail(email);
+    }
+
+    @Override
+    public boolean existByPersonId(UUID personId) {
+        return userJpaRepository.existsByPersonId(personId);
+    }
+
+    @Override
+    public List<User> findAll() {
+        return userJpaRepository.findAll(Sort.by("email")).stream().map(UserPersistenceMapper::toDomain).toList();
+    }
+
+    @Override
+    public User save(User user) {
+        return UserPersistenceMapper.toDomain(userJpaRepository.save(UserPersistenceMapper.toEntity(user)));
+    }
 }

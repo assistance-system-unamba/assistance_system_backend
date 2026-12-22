@@ -1,10 +1,10 @@
-package system.assistance.modules.credential.application.services.user;
+package system.assistance.modules.credential.application.services.auth;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import system.assistance.modules.credential.application.dto.result.user.AuthUserResult;
-import system.assistance.modules.credential.application.ports.in.user.MeUseCase;
-import system.assistance.modules.credential.application.ports.out.user.UserRepositoryPort;
+import system.assistance.modules.credential.application.ports.in.auth.MeUseCase;
+import system.assistance.modules.credential.application.ports.out.UserRepositoryPort;
 import system.assistance.modules.credential.domain.exceptions.ResourceNotFoundException;
 import system.assistance.modules.credential.domain.exceptions.UserDisabledException;
 import system.assistance.modules.credential.domain.model.User;

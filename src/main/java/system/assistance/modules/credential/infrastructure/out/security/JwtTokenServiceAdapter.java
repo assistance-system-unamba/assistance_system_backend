@@ -2,7 +2,7 @@ package system.assistance.modules.credential.infrastructure.out.security;
 
 import io.jsonwebtoken.Jwts;
 import org.springframework.stereotype.Component;
-import system.assistance.modules.credential.application.ports.out.user.JwtPort;
+import system.assistance.modules.credential.application.ports.out.auth.JwtPort;
 import system.assistance.modules.credential.domain.model.User;
 
 import javax.crypto.SecretKey;
