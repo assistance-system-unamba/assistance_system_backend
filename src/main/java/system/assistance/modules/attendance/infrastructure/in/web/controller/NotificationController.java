@@ -8,12 +8,11 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
-import system.assistance.modules.attendance.application.ports.in.notification.CreateNotificationUseCase;
-import system.assistance.modules.attendance.application.ports.in.notification.GetNotificationUseCase;
-import system.assistance.modules.attendance.application.ports.in.notification.ListNotificationUseCase;
-import system.assistance.modules.attendance.application.ports.in.notification.SubscribeNotificationUseCase;
+import system.assistance.modules.attendance.application.ports.in.notification.*;
 import system.assistance.modules.attendance.infrastructure.in.web.dto.request.notification.CreateNotificationRequest;
+import system.assistance.modules.attendance.infrastructure.in.web.dto.request.notification.SendNotificationRequest;
 import system.assistance.modules.attendance.infrastructure.in.web.dto.response.NotificationResponse;
+import system.assistance.modules.attendance.infrastructure.in.web.dto.response.SendNotificationResponse;
 import system.assistance.shared.web.response.ApiResponse;
 
 import java.util.List;
@@ -27,17 +26,20 @@ public class NotificationController {
     private final CreateNotificationUseCase createNotificationUseCase;
     private final GetNotificationUseCase getNotificationUseCase;
     private final ListNotificationUseCase listNotificationUseCase;
+    private final SendNotificationUseCase sendNotificationUseCase;
 
     public NotificationController(
             SubscribeNotificationUseCase subscribeNotificationUseCase,
             CreateNotificationUseCase createNotificationUseCase,
             GetNotificationUseCase getNotificationUseCase,
-            ListNotificationUseCase listNotificationUseCase
+            ListNotificationUseCase listNotificationUseCase,
+            SendNotificationUseCase sendNotificationUseCase
     ) {
         this.subscribeNotificationUseCase = subscribeNotificationUseCase;
         this.createNotificationUseCase = createNotificationUseCase;
         this.getNotificationUseCase = getNotificationUseCase;
         this.listNotificationUseCase = listNotificationUseCase;
+        this.sendNotificationUseCase = sendNotificationUseCase;
     }
 
     @GetMapping(value =  "/subscribe", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
@@ -91,4 +93,19 @@ public class NotificationController {
         );
     }
 
+    @PostMapping("/{notificationId}/send")
+    public ResponseEntity<ApiResponse<SendNotificationResponse>> sendToUsers(
+        @PathVariable UUID notificationId,
+        @Valid @RequestBody SendNotificationRequest request
+    ){
+        SendNotificationResponse response = sendNotificationUseCase.send(notificationId, request);
+
+        return ResponseEntity.ok(
+            ApiResponse.ok(
+                HttpStatus.OK.value(),
+                "Solicitud de envio de notificaciones procesada correctamente",
+                response
+            )
+        );
+    }
 }

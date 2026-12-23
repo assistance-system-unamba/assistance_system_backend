@@ -40,7 +40,7 @@ public class AssignRoleService implements AssignRoleUseCase {
         Set<UUID> toAssign = new HashSet<>();
         List<Map<String, String>> notAssigned = new ArrayList<>();
 
-        for (UUID roleId: request.roles()){
+        for (UUID roleId: request.rolesIds()){
             if (!roleRepositoryPort.existsById(roleId)) {
                 notAssigned.add(Map.of(
                         "roleId", roleId.toString(),

@@ -14,4 +14,7 @@ public interface NotificationRepositoryPort {
     List<Notification> findAll();
 
     List<Notification> findAllByRead(boolean read);
+
+    boolean existsById(UUID notificationId);
+
 }

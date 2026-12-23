@@ -39,7 +39,7 @@ public class UserController {
     }
 
     @PostMapping("/credential")
-    public ResponseEntity<ApiResponse<Void>> createCredential(
+    public ResponseEntity<ApiResponse<Void>> registerUser(
         @Valid @RequestBody CreateCredentialRequest request
         //@RequestPart(value = "image", required = false)MultipartFile image
     ){
@@ -110,4 +110,6 @@ public class UserController {
             )
         );
     }
+
+
 }

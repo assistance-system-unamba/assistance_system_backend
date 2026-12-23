@@ -14,12 +14,12 @@ import java.util.UUID;
 @Repository
 public class NotificationPersistenceAdapter implements NotificationRepositoryPort {
 
-    private final NotificationJpaRepository notificationRepository;
+    private final NotificationJpaRepository notificationJpa;
 
     public NotificationPersistenceAdapter(
-        NotificationJpaRepository notificationRepository
+        NotificationJpaRepository notificationJpa
     ) {
-        this.notificationRepository = notificationRepository;
+        this.notificationJpa = notificationJpa;
     }
 
     @Override
@@ -27,28 +27,33 @@ public class NotificationPersistenceAdapter implements NotificationRepositoryPor
         NotificationEntity entity = NotificationPersistenceMapper.toEntity(notification);
 
         return NotificationPersistenceMapper.toDomain(
-                notificationRepository.save(entity)
+                notificationJpa.save(entity)
         );
     }
 
     @Override
     public Optional<Notification> findById(UUID notificationId) {
-        return notificationRepository.findById(notificationId).map(
+        return notificationJpa.findById(notificationId).map(
             NotificationPersistenceMapper::toDomain
         );
     }
 
     @Override
     public List<Notification> findAll() {
-        return notificationRepository.findAll().stream().map(
+        return notificationJpa.findAll().stream().map(
             NotificationPersistenceMapper::toDomain
         ).toList();
     }
 
     @Override
     public List<Notification> findAllByRead(boolean read) {
-        return notificationRepository.findAllByReadOrderByCreatedAtDesc(read).stream().map(
+        return notificationJpa.findAllByReadOrderByCreatedAtDesc(read).stream().map(
             NotificationPersistenceMapper::toDomain
         ).toList();
+    }
+
+    @Override
+    public boolean existsById(UUID notificationId) {
+        return notificationJpa.existsById(notificationId);
     }
 }

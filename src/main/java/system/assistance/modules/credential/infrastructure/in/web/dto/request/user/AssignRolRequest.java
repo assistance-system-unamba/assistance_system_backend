@@ -8,8 +8,8 @@ import java.util.Set;
 import java.util.UUID;
 
 public record AssignRolRequest(
-    @NotEmpty(message = "Debe seleccionar al menos un permiso")
+    @NotEmpty(message = "Debe seleccionar al menos un rol")
     @Size(max = 100, message = "Puede asignar hasta {max} permisos")
-    Set<@NotNull(message = "El identificador del permisos es obligatorio") UUID> roles
+    Set<@NotNull(message = "El identificador del rol es obligatorio") UUID> rolesIds
 ) {
 }
