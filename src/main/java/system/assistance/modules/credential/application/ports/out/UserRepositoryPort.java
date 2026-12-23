@@ -21,6 +21,10 @@ public interface UserRepositoryPort {
 
     boolean existByPersonId(UUID personId);
 
+    boolean existById(UUID userId);
+
+    boolean isActive(UUID userId);
+
     List<User> findAll();
 
     User save(User user);

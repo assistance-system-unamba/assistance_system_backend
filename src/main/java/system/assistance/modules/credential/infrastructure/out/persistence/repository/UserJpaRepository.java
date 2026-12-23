@@ -40,4 +40,6 @@ public interface UserJpaRepository extends JpaRepository<UserEntity, UUID> {
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     Optional<UserEntity> findForUpdateByEmail(String email);
+
+    boolean existsByIdAndStateTrue(UUID id);
 }

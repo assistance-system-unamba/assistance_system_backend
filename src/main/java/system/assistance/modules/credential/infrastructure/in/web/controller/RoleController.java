@@ -71,11 +71,11 @@ public class RoleController {
         AssignPermissionsResponse response = assignPermissionsUseCase.execute(roleId, request);
 
         return ResponseEntity.ok(
-                ApiResponse.ok(
-                        HttpStatus.OK.value(),
-                        "Solicitud de asignación de permisos procesada correctamente",
-                        response
-                )
+            ApiResponse.ok(
+                HttpStatus.OK.value(),
+                "Solicitud de asignación de permisos procesada correctamente",
+                response
+            )
         );
     }
 }

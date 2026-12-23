@@ -72,6 +72,16 @@ public class UserPersistenceAdapter implements UserRepositoryPort {
     }
 
     @Override
+    public boolean existById(UUID userId) {
+        return userJpaRepository.existsById(userId);
+    }
+
+    @Override
+    public boolean isActive(UUID userId) {
+        return userJpaRepository.existsByIdAndStateTrue(userId);
+    }
+
+    @Override
     public List<User> findAll() {
         return userJpaRepository.findAll(Sort.by("email")).stream().map(UserPersistenceMapper::toDomain).toList();
     }
