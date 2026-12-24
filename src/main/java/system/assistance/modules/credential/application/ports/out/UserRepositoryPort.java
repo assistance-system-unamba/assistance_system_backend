@@ -11,6 +11,8 @@ public interface UserRepositoryPort {
 
     Optional<User> findByEmail(String email);
 
+    Optional<UUID> findUserIdByPersonId(UUID personId);
+
     Optional<User> findById(UUID userId);
 
     Optional<User> findByEmailForUpdate(String email);

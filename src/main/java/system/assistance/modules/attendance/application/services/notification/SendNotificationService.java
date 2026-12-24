@@ -5,7 +5,7 @@ import system.assistance.modules.attendance.application.ports.in.notification.Se
 import system.assistance.modules.attendance.application.ports.out.NotificationRepositoryPort;
 import system.assistance.modules.attendance.application.ports.out.NotificationUserRepositoryPort;
 import system.assistance.modules.attendance.infrastructure.in.web.dto.request.notification.SendNotificationRequest;
-import system.assistance.modules.attendance.infrastructure.in.web.dto.response.SendNotificationResponse;
+import system.assistance.modules.attendance.infrastructure.in.web.dto.response.notification.AssignNotificationResponse;
 import system.assistance.modules.credential.application.ports.out.UserRepositoryPort;
 import system.assistance.modules.credential.domain.exceptions.ResourceNotFoundException;
 
@@ -29,7 +29,7 @@ public class SendNotificationService implements SendNotificationUseCase {
     }
 
     @Override
-    public SendNotificationResponse send(UUID notificationId, SendNotificationRequest request) {
+    public AssignNotificationResponse send(UUID notificationId, SendNotificationRequest request) {
         if(!notificationRepository.existsById(notificationId)){
             throw new ResourceNotFoundException("Notificacion no encontrada con el id");
         }
@@ -63,7 +63,7 @@ public class SendNotificationService implements SendNotificationUseCase {
             notificationUserRepository.sendUsers(notificationId, notifiedUserIds);
         }
 
-        return new SendNotificationResponse(
+        return new AssignNotificationResponse(
             notificationId,
             List.copyOf(notifiedUserIds),
             failedRecipients

@@ -1,4 +1,4 @@
-package system.assistance.modules.attendance.infrastructure.in.web.dto.response;
+package system.assistance.modules.attendance.infrastructure.in.web.dto.response.notification;
 
 import java.time.LocalDateTime;
 import java.util.UUID;

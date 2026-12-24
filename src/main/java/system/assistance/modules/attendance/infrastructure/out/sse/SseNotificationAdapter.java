@@ -48,7 +48,7 @@ public class SseNotificationAdapter implements SseNotificationPort {
     }
 
     @Override
-    public void send(UUID userId, String eventName, Attendance attendance) {
+    public <T> void send(UUID userId, String eventName, T data) {
         Set<SseEmitter> userEmitters = emitters.get(userId);
 
         if (userEmitters == null) {
@@ -58,7 +58,7 @@ public class SseNotificationAdapter implements SseNotificationPort {
         for (SseEmitter emitter: userEmitters){
             try{
                 emitter.send(
-                    SseEmitter.event().name(eventName).data(attendance)
+                    SseEmitter.event().name(eventName).data(data)
                 );
             }catch (IOException | IllegalStateException exception) {
                 removeEmitter(userId, emitter);
@@ -75,23 +75,10 @@ public class SseNotificationAdapter implements SseNotificationPort {
     }
 
     @Override
-    public void sendToAll(String eventName, Attendance attendance){
+    public <T> void sendToAll(String eventName, T data){
 
-        emitters.forEach(
-                (userId, userEmitters) -> {
-                    for (SseEmitter emitter : userEmitters) {
-                        try {
-                            emitter.send(
-                                    SseEmitter.event()
-                                            .name(eventName)
-                                            .data(attendance)
-                            );
-                        } catch (IOException | IllegalStateException e) {
-                            removeEmitter(userId, emitter);
-
-                        }
-                    }
-                }
+        emitters.keySet().forEach(
+            userId -> send(userId, eventName, data)
         );
     }
 

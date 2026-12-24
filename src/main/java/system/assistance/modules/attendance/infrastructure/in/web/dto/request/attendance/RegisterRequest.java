@@ -7,9 +7,8 @@ import jakarta.validation.constraints.Size;
 import java.time.LocalDateTime;
 
 public record RegisterRequest(
-        @NotBlank(message = "El tipo de asistencia es obligatorio")
-        @Size(max = 45, message = "El tipo no debe superar los 45 caracteres")
-        String type,
+        @NotNull(message = "El tipo de asistencia es obligatorio")
+        AttendanceType attendanceType,
 
         @NotNull(message = "La fecha de asistencia es obligatoria")
         LocalDateTime date,
@@ -22,4 +21,9 @@ public record RegisterRequest(
         @Size(max = 45, message = "El código del lector no debe superar los 45 caracteres")
         String readerCode
 ) {
+        public enum AttendanceType {
+                ENTRADA,
+                SALIDA,
+                MIXTO
+        }
 }

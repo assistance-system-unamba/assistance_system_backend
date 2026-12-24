@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import system.assistance.modules.attendance.application.ports.in.attendance.RegisterAttendanceUseCase;
 import system.assistance.modules.attendance.infrastructure.in.web.dto.request.attendance.RegisterRequest;
-import system.assistance.modules.attendance.infrastructure.in.web.dto.response.RegisterResponse;
+import system.assistance.modules.attendance.infrastructure.in.web.dto.response.sse.SendNotificationResponse;
 import system.assistance.shared.web.response.ApiResponse;
 
 @RestController
@@ -23,17 +23,17 @@ public class AttendanceController {
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<RegisterResponse>> registerAttendance(
+    public ResponseEntity<ApiResponse<SendNotificationResponse>> registerAttendance(
         @Valid @RequestBody RegisterRequest request
     ){
-        RegisterResponse response = registerAttendanceUseCase.execute(request);
+        registerAttendanceUseCase.execute(request);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(
-                ApiResponse.ok(
-                        HttpStatus.CREATED.value(),
-                        "Asistencia registrada de "+response.fullName(),
-                        response
-                )
+            ApiResponse.ok(
+                HttpStatus.CREATED.value(),
+                "Asistencia registrada correctamente",
+                null
+            )
         );
     }
 }

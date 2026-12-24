@@ -11,8 +11,8 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 import system.assistance.modules.attendance.application.ports.in.notification.*;
 import system.assistance.modules.attendance.infrastructure.in.web.dto.request.notification.CreateNotificationRequest;
 import system.assistance.modules.attendance.infrastructure.in.web.dto.request.notification.SendNotificationRequest;
-import system.assistance.modules.attendance.infrastructure.in.web.dto.response.NotificationResponse;
-import system.assistance.modules.attendance.infrastructure.in.web.dto.response.SendNotificationResponse;
+import system.assistance.modules.attendance.infrastructure.in.web.dto.response.notification.NotificationResponse;
+import system.assistance.modules.attendance.infrastructure.in.web.dto.response.notification.AssignNotificationResponse;
 import system.assistance.shared.web.response.ApiResponse;
 
 import java.util.List;
@@ -94,11 +94,11 @@ public class NotificationController {
     }
 
     @PostMapping("/{notificationId}/send")
-    public ResponseEntity<ApiResponse<SendNotificationResponse>> sendToUsers(
+    public ResponseEntity<ApiResponse<AssignNotificationResponse>> sendToUsers(
         @PathVariable UUID notificationId,
         @Valid @RequestBody SendNotificationRequest request
     ){
-        SendNotificationResponse response = sendNotificationUseCase.send(notificationId, request);
+        AssignNotificationResponse response = sendNotificationUseCase.send(notificationId, request);
 
         return ResponseEntity.ok(
             ApiResponse.ok(

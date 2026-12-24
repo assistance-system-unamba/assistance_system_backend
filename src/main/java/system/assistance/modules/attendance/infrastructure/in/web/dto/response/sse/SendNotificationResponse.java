@@ -1,11 +1,8 @@
-package system.assistance.modules.attendance.infrastructure.in.web.dto.response;
-
-import com.fasterxml.jackson.annotation.JsonInclude;
+package system.assistance.modules.attendance.infrastructure.in.web.dto.response.sse;
 
 import java.time.LocalDateTime;
 
-@JsonInclude(JsonInclude.Include.NON_NULL)
-public record RegisterResponse(
+public record SendNotificationResponse(
         String fullName,
         String dni,
         String imageUrl,

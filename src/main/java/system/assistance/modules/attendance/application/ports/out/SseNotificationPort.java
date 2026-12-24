@@ -8,7 +8,7 @@ import java.util.UUID;
 public interface SseNotificationPort {
     SseEmitter subscribe(UUID userId);
 
-    void send(UUID userId, String eventName, Attendance attendance);
+   <T> void send(UUID userId, String eventName, T data);
 
-    void sendToAll(String eventName, Attendance attendance);
+    <T> void sendToAll(String eventName, T data);
 }

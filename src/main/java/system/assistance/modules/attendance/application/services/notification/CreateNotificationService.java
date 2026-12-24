@@ -7,7 +7,7 @@ import system.assistance.modules.attendance.application.ports.out.AttendanceRepo
 import system.assistance.modules.attendance.application.ports.out.NotificationRepositoryPort;
 import system.assistance.modules.attendance.domain.model.Notification;
 import system.assistance.modules.attendance.infrastructure.in.web.dto.request.notification.CreateNotificationRequest;
-import system.assistance.modules.attendance.infrastructure.in.web.dto.response.NotificationResponse;
+import system.assistance.modules.attendance.infrastructure.in.web.dto.response.notification.NotificationResponse;
 import system.assistance.modules.credential.domain.exceptions.ResourceNotFoundException;
 
 import java.util.Locale;

@@ -42,4 +42,11 @@ public interface UserJpaRepository extends JpaRepository<UserEntity, UUID> {
     Optional<UserEntity> findForUpdateByEmail(String email);
 
     boolean existsByIdAndStateTrue(UUID id);
+
+    @Query("""
+        SELECT u.id
+        FROM UserEntity u
+        WHERE u.personId = :personId
+    """)
+    Optional<UUID> findUserIdByPersonId(@Param("personId") UUID personId);
 }
