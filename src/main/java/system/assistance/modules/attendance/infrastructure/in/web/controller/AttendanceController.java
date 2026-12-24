@@ -23,7 +23,7 @@ public class AttendanceController {
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<SendNotificationResponse>> registerAttendance(
+    public ResponseEntity<ApiResponse<Void>> registerAttendance(
         @Valid @RequestBody RegisterRequest request
     ){
         registerAttendanceUseCase.execute(request);

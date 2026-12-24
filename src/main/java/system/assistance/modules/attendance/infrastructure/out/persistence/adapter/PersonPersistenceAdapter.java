@@ -35,9 +35,9 @@ public class PersonPersistenceAdapter implements PersonRepositoryPort {
     }
 
     @Override
-    public Optional<Person> findByCardCode(String cardCode) {
+    public Optional<Person> findByCardCodeOrDni(String identifier) {
         return personJpaRepository
-                .findByCardCode(cardCode)
+                .findByCardCodeOrDni(identifier)
                 .map(PersonPersistenceMapper::toDomain);
     }
 

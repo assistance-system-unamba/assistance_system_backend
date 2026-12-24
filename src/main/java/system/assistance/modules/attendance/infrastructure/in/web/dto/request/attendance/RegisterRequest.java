@@ -13,9 +13,9 @@ public record RegisterRequest(
         @NotNull(message = "La fecha de asistencia es obligatoria")
         LocalDateTime date,
 
-        @NotBlank(message = "El código de tarjeta es obligatorio")
+        @NotBlank(message = "El código de tarjeta o DNI es obligatorio")
         @Size(max = 36, message = "El código de tarjeta no debe superar los 36 caracteres")
-        String cardCode,
+        String identifier,
 
         @NotBlank(message = "El código del lector es obligatorio")
         @Size(max = 45, message = "El código del lector no debe superar los 45 caracteres")

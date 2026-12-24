@@ -9,7 +9,7 @@ import java.util.UUID;
 public interface PersonRepositoryPort {
     Person save(Person person);
 
-    Optional<Person> findByCardCode(String cardCode);
+    Optional<Person> findByCardCodeOrDni(String identifier);
 
     Optional<Person> findByDni(String dni);
 

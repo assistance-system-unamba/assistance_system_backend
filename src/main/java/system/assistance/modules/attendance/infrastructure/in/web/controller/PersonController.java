@@ -43,6 +43,14 @@ public class PersonController {
         );
     }
 
+    @PostMapping("/assignCard")
+    public ResponseEntity<ApiResponse<PersonResponse>> assignCard(
+
+    ){
+
+        return null;
+    }
+
     @GetMapping("/people")
     public ResponseEntity<ApiResponse<List<PersonResponse>>> list(){
         List<PersonResponse> response = listPersonsUseCase.execute();

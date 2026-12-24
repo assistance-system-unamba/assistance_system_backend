@@ -19,7 +19,6 @@ import system.assistance.modules.attendance.infrastructure.in.web.dto.response.s
 import system.assistance.modules.attendance.infrastructure.out.persistence.entity.enums.DayName;
 import system.assistance.modules.credential.application.ports.out.UserRepositoryPort;
 
-import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -57,7 +56,7 @@ public class RegisterAttendanceService implements RegisterAttendanceUseCase {
             ()-> new ResourceNotFoundException("El lector no existe con el codigo enviado")
         );
 
-        Person person = personRepositoryPort.findByCardCode(request.cardCode()).orElseThrow(
+        Person person = personRepositoryPort.findByCardCodeOrDni(request.identifier()).orElseThrow(
             ()-> new ResourceNotFoundException("No existe una persona asociada a la tarjeta")
         );
 
