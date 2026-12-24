@@ -9,6 +9,7 @@ import system.assistance.modules.credential.infrastructure.out.persistence.mappe
 import system.assistance.modules.credential.infrastructure.out.persistence.repository.RoleJpaRepository;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
@@ -48,6 +49,11 @@ public class RolePersistenceAdapter implements RoleRepositoryPort {
     @Override
     public boolean isActive(UUID roleId) {
         return roleJpaRepository.existsByIdAndActiveTrue(roleId);
+    }
+
+    @Override
+    public Optional<Role> findByName(String rolName) {
+        return roleJpaRepository.findByName(rolName).map(RolePersistenceMapper::toDomain);
     }
 }
 

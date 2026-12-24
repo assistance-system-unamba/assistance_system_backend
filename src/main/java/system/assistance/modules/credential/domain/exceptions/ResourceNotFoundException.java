@@ -1,6 +1,5 @@
 package system.assistance.modules.credential.domain.exceptions;
 
-import system.assistance.shared.exception.BusinessRuleException;
 import system.assistance.shared.exception.NotFoundException;
 
 public class ResourceNotFoundException extends NotFoundException {

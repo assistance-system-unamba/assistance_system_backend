@@ -4,13 +4,10 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import system.assistance.modules.credential.application.ports.in.user.AssignRoleUseCase;
-import system.assistance.modules.credential.application.ports.in.user.CreateUserUseCase;
-import system.assistance.modules.credential.application.ports.in.user.GetUserUseCase;
-import system.assistance.modules.credential.application.ports.in.user.ListUserUseCase;
+import system.assistance.modules.credential.application.ports.in.user.*;
 import system.assistance.modules.credential.infrastructure.in.web.dto.request.user.AssignRolRequest;
-import system.assistance.modules.credential.infrastructure.in.web.dto.request.user.CreateCredentialRequest;
 import system.assistance.modules.credential.infrastructure.in.web.dto.request.user.CreateUserRequest;
+import system.assistance.modules.credential.infrastructure.in.web.dto.request.user.RegisterUserRequest;
 import system.assistance.modules.credential.infrastructure.in.web.dto.response.user.AssignRoleResponse;
 import system.assistance.modules.credential.infrastructure.in.web.dto.response.user.UserResponse;
 import system.assistance.shared.web.response.ApiResponse;
@@ -25,29 +22,34 @@ public class UserController {
     private final GetUserUseCase getUserUseCase;
     private final ListUserUseCase listUserUseCase;
     private final AssignRoleUseCase assignRoleUseCase;
+    private final RegisterUserUseCase registerUserUseCase;
 
     public UserController(
             CreateUserUseCase createUserUseCase,
             GetUserUseCase getUserUseCase,
             ListUserUseCase listUserUseCase,
-            AssignRoleUseCase assignRoleUseCase
+            AssignRoleUseCase assignRoleUseCase,
+            RegisterUserUseCase registerUserUseCase
     ) {
         this.createUserUseCase = createUserUseCase;
         this.getUserUseCase = getUserUseCase;
         this.listUserUseCase = listUserUseCase;
         this.assignRoleUseCase = assignRoleUseCase;
+        this.registerUserUseCase = registerUserUseCase;
     }
 
-    @PostMapping("/credential")
+    @PostMapping("/register")
     public ResponseEntity<ApiResponse<Void>> registerUser(
-        @Valid @RequestBody CreateCredentialRequest request
+        @Valid @RequestBody RegisterUserRequest request
         //@RequestPart(value = "image", required = false)MultipartFile image
     ){
+        registerUserUseCase.register(request);
+
         return ResponseEntity.status(HttpStatus.CREATED).body(
             ApiResponse.ok(
                 HttpStatus.CREATED.value(),
-                "Usuario registrado exitosamente",
-                    null
+                "Tu creación de cuenta fue exitosa, inicia session!",
+                null
             )
         );
     }
@@ -110,6 +112,4 @@ public class UserController {
             )
         );
     }
-
-
 }
