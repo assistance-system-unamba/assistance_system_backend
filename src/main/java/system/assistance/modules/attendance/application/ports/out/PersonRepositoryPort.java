@@ -13,6 +13,8 @@ public interface PersonRepositoryPort {
 
     Optional<Person> findByDni(String dni);
 
+    Optional<Person> findByPersonId(UUID personId);
+
     Optional<Person> findByStudentId(UUID studentId);
 
     boolean existsByDni(String dni);

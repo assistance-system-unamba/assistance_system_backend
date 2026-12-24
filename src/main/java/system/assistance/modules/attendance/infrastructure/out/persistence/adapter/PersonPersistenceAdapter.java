@@ -49,6 +49,13 @@ public class PersonPersistenceAdapter implements PersonRepositoryPort {
     }
 
     @Override
+    public Optional<Person> findByPersonId(UUID personId) {
+        return personJpaRepository
+                .findById(personId)
+                .map(PersonPersistenceMapper::toDomain);
+    }
+
+    @Override
     public Optional<Person> findByStudentId(UUID studentId) {
         return personJpaRepository
                 .findByStudentId(studentId)
